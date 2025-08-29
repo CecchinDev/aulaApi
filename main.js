@@ -5,27 +5,33 @@
 
 // async/await
 
-async function CarregarUsuarios() {
+setInterval(CarregarUsuarios, 3000); 
+
+let botao = document.getElementById('botao');
+let imagem = document.getElementById('imagem');
+
+let intervalo = null;  
+let isRunning = false; 
+
+async function carregarImagem() {
     try {
         let response = await fetch('https://dog.ceo/api/breeds/image/random');
         let data = await response.json();
-        console.log(data);
-
-        let my_dog = document.getElementById('my_dog');
-        my_dog.src = data.message;
-
+        imagem.src = data.message;
     } catch (error) {
-        console.error("Erro ao buscar os dados", error);
+        console.error("Erro ao buscar dados:", error);
     }
 }
 
-
-let botao = document.getElementById('botao');
-botao.addEventListener('click', function() {
-    botao.disabled = true;
-    botao.textContent = "Carregando..."; 
-
-    CarregarUsuarios();
+botao.addEventListener('click', () => {
+    if (!isRunning) {
+        carregarImagem();
+        intervalo = setInterval(carregarImagem, 3000);
+        isRunning = true;
+        botao.textContent = 'Parar';
+    } else {
+        clearInterval(intervalo);
+        isRunning = false;
+        botao.textContent = 'Clique aqui';
+    }
 });
-
-setInterval(CarregarUsuarios, 3000); 
