@@ -5,8 +5,6 @@
 
 // async/await
 
-setInterval(CarregarUsuarios, 3000); 
-
 let botao = document.getElementById('botao');
 let imagem = document.getElementById('imagem');
 
